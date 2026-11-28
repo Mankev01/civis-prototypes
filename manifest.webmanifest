@@ -1,0 +1,27 @@
+{
+ "id": "./?app=civis-proto",
+ "name": "CIVIS",
+ "short_name": "CIVIS",
+ "description": "Prototype de test : vos documents, vos démarches et votre QR, comme dans l'application.",
+ "lang": "fr",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": ["standalone", "minimal-ui"],
+ "orientation": "portrait",
+ "background_color": "#2A0866",
+ "theme_color": "#2A0866",
+ "categories": ["productivity", "utilities"],
+ "prefer_related_applications": false,
+ "icons": [
+  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ],
+ "shortcuts": [
+  { "name": "Mon QR", "short_name": "Mon QR", "url": "./?go=qr", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+  { "name": "Mes documents", "short_name": "Documents", "url": "./?go=docs", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+  { "name": "Démarches", "short_name": "Démarches", "url": "./?go=dem", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+ ]
+}
