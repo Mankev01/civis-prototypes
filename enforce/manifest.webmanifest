@@ -1,0 +1,19 @@
+{
+ "id": "./?app=civis-enforce",
+ "name": "CIVIS Enforce",
+ "short_name": "Enforce",
+ "description": "Prototype du terminal de l'agent de contrôle : prise de service, contrôle des véhicules, fiche signée.",
+ "lang": "fr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": ["standalone", "minimal-ui"],
+ "orientation": "portrait",
+ "background_color": "#161C2F",
+ "theme_color": "#161C2F",
+ "icons": [
+  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}
