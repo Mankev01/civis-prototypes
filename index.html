@@ -4037,7 +4037,7 @@ function panelHtml(phone) {
   return `${phone ? `<h3>${u[0]}</h3>` : `<h1>${u[0]}</h1>`}<div class='sub'>${u[1]}</div>${phone ? rst : ''}
   <h2>${u[2]} · ${n} ${u[10]} ${MIS.length}</h2>${phone ? '' : `<div class='pbar'><i style='width:${Math.round(n / MIS.length * 100)}%'></i></div>`}${MIS.map(([k, t]) => `<div class='ms${done(k) ? ' done' : ''}'><i></i><span>${personal(t[LI()])}</span></div>`).join('')}
   <h2>${u[3]}</h2><div class='btns'>${['fr', 'ln', 'en'].map(l => `<button data-l='${l}' class='${ST.lang === l ? 'on' : ''}'>${{ fr: 'Français', ln: 'Lingala', en: 'English' }[l]}</button>`).join('')}</div>
-  <h2>${u[4]}</h2><div class='btns'><button data-t='home'>${u[8]}</button><button data-t='fast' class='${ST.fastqr ? 'on' : ''}'>${u[6]}</button><button data-t='off' class='${ST.offline ? 'on' : ''}'>${u[7]}</button><button data-t='fcin'>${{ fr: 'Contrôle routier du Prado', en: 'Roadside check of the Prado', ln: 'Botali ya Prado na nzela' }[ST.lang]}</button></div>
+  <h2>${u[4]}</h2><div class='btns'><button data-t='home'>${u[8]}</button><button data-t='fast' class='${ST.fastqr ? 'on' : ''}'>${u[6]}</button><button data-t='off' class='${ST.offline ? 'on' : ''}'>${u[7]}</button><button data-t='enf'>CIVIS Enforce ↗</button><button data-t='fcin'>${{ fr: 'Contrôle routier du Prado', en: 'Roadside check of the Prado', ln: 'Botali ya Prado na nzela' }[ST.lang]}</button></div>
   ${phone ? '' : rst}<div class='note'>${u[9]}</div>`;
 }
 function panelClick(e, closeFn) {
@@ -4048,6 +4048,7 @@ function panelClick(e, closeFn) {
     if (a === 'home') { ST.onboarded = true; ST.loggedOut = false; ST.m.onb = true; if (!ST.t.req) ST.t.req = Date.now(); save(); tab('home'); }
     if (a === 'fast') { ST.fastqr = !ST.fastqr; save(); if (/^qr/.test(cur.dataset.id)) refresh(); }
     if (a === 'off') { ST.offline = !ST.offline; save(); if (/^qr/.test(cur.dataset.id)) refresh(); }
+    if (a === 'enf') { location.href = 'enforce/'; return; }
     if (a === 'fcin') { if (!ST.onboarded) { ST.onboarded = true; ST.m.onb = true; save(); tab('home'); } fcArrive(); } }
   paintDesk();
 }
@@ -4294,7 +4295,8 @@ stack = ['s00']; show('s00', 'none');
 <button id="instBtn" hidden>Installer l'application</button>
 <div id="instAndroid" class="hw" hidden>Dans Chrome, touchez <b>⋮</b> en haut à droite, puis <b>Installer l'application</b> (ou <b>Ajouter à l'écran d'accueil</b>).</div>
 <div id="instIos" class="hw" hidden>Dans Safari, touchez <b>Partager</b>, puis <b>Sur l'écran d'accueil</b>.</div>
-<button id="instLater" class="ghost2">Continuer dans le navigateur</button></div></div>
+<button id="instLater" class="ghost2">Continuer dans le navigateur</button>
+<a class="toEnf" href="enforce/">Vous êtes agent de contrôle ? Ouvrir CIVIS Enforce</a></div></div>
 <style>
 #inst{position:fixed;inset:0;z-index:200;background:#2A0866;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
 #inst[hidden]{display:none} .ib2{max-width:340px;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:#fff;font-family:Inter,system-ui,sans-serif}
@@ -4445,6 +4447,8 @@ body.desk #device { cursor:default; }
 .hp27.on { background:linear-gradient(135deg, #3D0989 0%, #5B27A5 48%, #9B3FB0 100%); color:#fff; box-shadow:0 4px 10px rgba(91,39,165,.25); }
 .fcrs.cen label { align-items:flex-start; } .fcrs.cen label i { margin-top:3px; }
 .fcrs.cen b { display:block; font:600 15px/20px Inter; } .fcrs.cen small { display:block; font:400 12.5px/17px Inter; color:#5E5B68; margin-top:2px; }
+
+.toEnf{display:block;margin-top:10px;font:600 14px/20px Inter,system-ui,sans-serif;color:#fff;opacity:.85;text-decoration:underline;text-underline-offset:3px}
 
 </style>
 </body></html>
